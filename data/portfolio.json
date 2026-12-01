@@ -2,7 +2,7 @@
   "version": 1,
   "site": {
     "brand": "PROTAPI",
-    "bgWord": "PROTAPI",
+    "bgWord": "PRPRO",
     "pageTitle": "Protapi — Portfolio",
     "eyebrow": "Portfolio · 2001",
     "heroTitle": "Hi, I’m <em>Protapi.</em><br>Five crafts,<br>one bag.",
@@ -143,6 +143,16 @@
         "Sketching",
         "Canvas"
       ]
+    },
+    {
+      "id": "mj",
+      "name": "mj",
+      "icon": "<",
+      "description": "mj",
+      "tags": [],
+      "showOnBag": true,
+      "az": -2.59,
+      "h": 0.27
     }
   ],
   "projects": [
