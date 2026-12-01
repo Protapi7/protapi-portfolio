@@ -143,6 +143,16 @@
         "Sketching",
         "Canvas"
       ]
+    },
+    {
+      "id": "mj",
+      "name": "mj",
+      "icon": "<",
+      "description": "mj",
+      "tags": [],
+      "showOnBag": true,
+      "az": 0.01,
+      "h": 0.55
     }
   ],
   "projects": [
