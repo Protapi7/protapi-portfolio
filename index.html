@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Protapi — Portfolio</title>
 <meta name="description" content="Protapi — programmer, designer, photographer, videographer and painter. An interactive 3D bag portfolio.">
@@ -8,17 +10,484 @@
 </head>
 <body>
 <div id="bgword">PROTAPI</div>
-<div class="top"><div class="logo"><i></i>PROTAPI</div><nav><button class="pill" id="bAbout">About</button><button class="pill" id="bContact">Contact</button></nav></div>
-<section class="hero" id="hero"><div class="eyebrow">Portfolio · 2026</div>
-<h1>Hi, I’m <em>Protapi.</em><br>Five crafts,<br>one bag.</h1>
-<p>I’m a creator who codes, designs, photographs, films and paints. Every tattoo on this bag opens a different side of me — turn it around and take a look.</p>
-<div class="tags"><span>Programmer</span><span>Designer</span><span>Photographer</span><span>Videographer</span><span>Painter</span></div></section>
+
+<header class="top">
+  <div class="logo" id="brandLogo"><i></i><span id="brandText">PROTAPI</span></div>
+  <nav>
+    <button class="pill" id="bProjects">Projects <span class="badge" id="projCountBadge">0</span></button>
+    <button class="pill" id="bAbout">About</button>
+    <button class="pill" id="bContact">Contact</button>
+    <button class="pill icon-pill" id="bTheme" title="Toggle Light/Dark theme" aria-label="Toggle theme">◐</button>
+    <button class="pill admin-pill" id="bAdmin" title="Admin Full Access">Admin</button>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="eyebrow" id="heroEyebrow">Portfolio · 2026</div>
+  <h1 id="heroTitle">Hi, I’m <em>Protapi.</em><br>Five crafts,<br>one bag.</h1>
+  <p id="heroDesc">I’m a creator who codes, designs, photographs, films and paints. Every tattoo on this bag opens a different side of me — turn it around and take a look.</p>
+  <div class="tags" id="heroTags"></div>
+  <div class="hero-actions">
+    <button class="pill primary" id="heroProjectsBtn">Explore Live Projects ↗</button>
+  </div>
+</section>
+
 <div id="load">LOADING THE BAG…</div>
 <div id="hint">Drag to turn the bag · tap a glowing tattoo</div>
-<aside id="panel"><div class="n" id="pn"></div><h2 id="pt"></h2><p id="pd"></p><div class="tags" id="pg"></div><div class="row"><button class="pill" id="next">Next →</button><button class="pill" id="close">Back to bag</button></div></aside>
+
+<aside id="panel" aria-live="polite">
+  <div class="panel-scroll">
+    <div class="n" id="pn"></div>
+    <h2 id="pt"></h2>
+    <p id="pd"></p>
+    <div class="tags" id="pg"></div>
+    <div class="panel-actions" id="pactions"></div>
+    <div class="panel-works" id="pworks"></div>
+  </div>
+  <div class="row panel-footer">
+    <button class="pill" id="next">Next →</button>
+    <button class="pill" id="close">Back to bag</button>
+  </div>
+</aside>
+
 <div class="dock" id="dock"></div>
+
+<!-- Projects & Live Works Showcase Modal -->
+<div class="overlay" id="showcaseModal" aria-hidden="true">
+  <div class="modal-shell showcase-shell">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow small">Portfolio Showcase</div>
+        <h2 class="serif modal-title">Projects &amp; Live Websites</h2>
+      </div>
+      <div class="modal-head-actions">
+        <button class="pill" id="showcaseAddBtn">+ Add / Edit in Admin</button>
+        <button class="pill" id="closeShowcase">Close ✕</button>
+      </div>
+    </div>
+    <div class="showcase-controls">
+      <div class="filter-pills" id="showcaseFilters"></div>
+      <input type="search" id="showcaseSearch" class="field-input search-input" placeholder="Search projects, tech, live links…">
+    </div>
+    <div class="projects-grid" id="showcaseGrid"></div>
+  </div>
+</div>
+
+<!-- Full-Access Admin Portal Modal -->
+<div class="overlay" id="adminModal" aria-hidden="true">
+  <div class="modal-shell admin-shell">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow small">Full Access CMS · Live GitHub Updater</div>
+        <h2 class="serif modal-title">Portfolio Admin Studio</h2>
+      </div>
+      <div class="modal-head-actions">
+        <span class="status-chip" id="draftBadge" style="display:none">Unsaved Draft</span>
+        <button class="pill" id="adminLogoutBtn" style="display:none">Lock</button>
+        <button class="pill" id="closeAdmin">Close ✕</button>
+      </div>
+    </div>
+
+    <!-- Admin Login View -->
+    <div id="adminLoginView" class="admin-login">
+      <div class="login-card">
+        <h3>Admin Sign In</h3>
+        <p class="muted-text">Sign in to add or edit projects, link GitHub live websites, manage categories &amp; bag tattoos, customize theme/content, and publish updates live to GitHub.</p>
+        <form id="adminLoginForm" class="stack">
+          <label class="field">
+            <span>Username</span>
+            <input type="text" id="loginUser" class="field-input" value="admin" required autocomplete="username">
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="loginPass" class="field-input" placeholder="Enter admin password" required autocomplete="current-password">
+          </label>
+          <div class="error-text" id="loginError"></div>
+          <button type="submit" class="pill primary">Unlock Admin Studio</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin Workspace -->
+    <div id="adminWorkspace" style="display:none">
+      <div class="admin-toolbar">
+        <div class="admin-tabs" id="adminTabs">
+          <button class="pill a" data-tab="projects">Projects</button>
+          <button class="pill" data-tab="categories">Categories &amp; Bag</button>
+          <button class="pill" data-tab="site">Site &amp; Theme</button>
+          <button class="pill" data-tab="about">About &amp; Contact</button>
+          <button class="pill" data-tab="publish">Live Publish &amp; Security</button>
+        </div>
+        <div class="admin-quick-save">
+          <button class="pill" id="btnSaveDraft">Save Draft</button>
+          <button class="pill primary" id="btnQuickPublish">Publish Live ↑</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: PROJECTS -->
+      <section class="admin-tab-pane active" id="tab-projects">
+        <div class="split-pane">
+          <div class="pane-list">
+            <div class="pane-bar">
+              <h3>All Projects (<span id="adminProjCount">0</span>)</h3>
+              <div class="row-gap">
+                <button class="pill" id="btnNewProject">+ New Project</button>
+                <button class="pill" id="btnSyncGithub">↻ Sync GitHub Live Sites</button>
+              </div>
+            </div>
+            <div id="githubSyncBox" class="sync-box" style="display:none"></div>
+            <div id="adminProjectList" class="admin-list"></div>
+          </div>
+
+          <form class="pane-editor card-box" id="projectForm">
+            <h3 id="projFormTitle">Add New Project</h3>
+            <input type="hidden" id="pfId">
+            <div class="grid-2">
+              <label class="field">
+                <span>Project Title *</span>
+                <input type="text" id="pfTitle" class="field-input" placeholder="e.g. CipherHub" required>
+              </label>
+              <label class="field">
+                <span>Category *</span>
+                <select id="pfCategory" class="field-input" required></select>
+              </label>
+            </div>
+            <div class="grid-2">
+              <label class="field">
+                <span>Live Website URL</span>
+                <input type="url" id="pfLiveUrl" class="field-input" placeholder="https://protapi7.github.io/...">
+              </label>
+              <label class="field">
+                <span>GitHub Repo URL</span>
+                <input type="url" id="pfRepoUrl" class="field-input" placeholder="https://github.com/Protapi7/...">
+              </label>
+            </div>
+            <div class="grid-3">
+              <label class="field">
+                <span>Status</span>
+                <select id="pfStatus" class="field-input">
+                  <option value="Live">Live</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Concept">Concept</option>
+                  <option value="Archived">Archived</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Year</span>
+                <input type="text" id="pfYear" class="field-input" value="2026">
+              </label>
+              <label class="field">
+                <span>Sort Order</span>
+                <input type="number" id="pfOrder" class="field-input" value="1">
+              </label>
+            </div>
+            <label class="field">
+              <span>Description / Summary *</span>
+              <textarea id="pfSummary" class="field-input" rows="3" placeholder="What does this project do?" required></textarea>
+            </label>
+            <label class="field">
+              <span>Tags (comma separated)</span>
+              <input type="text" id="pfTags" class="field-input" placeholder="JavaScript, Three.js, GitHub Pages">
+            </label>
+            <div class="grid-2">
+              <label class="field">
+                <span>Cover Image URL (optional)</span>
+                <input type="text" id="pfImage" class="field-input" placeholder="https://... or upload image">
+              </label>
+              <label class="field">
+                <span>Or Upload Cover Image</span>
+                <input type="file" id="pfImageFile" class="field-input" accept="image/*">
+              </label>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" id="pfFeatured">
+              <span>Feature this project (highlight badge)</span>
+            </label>
+            <div class="row-gap">
+              <button type="submit" class="pill primary" id="pfSaveBtn">Save Project</button>
+              <button type="button" class="pill" id="pfResetBtn">Clear Form</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 2: CATEGORIES & 3D BAG TATTOOS -->
+      <section class="admin-tab-pane" id="tab-categories">
+        <div class="split-pane">
+          <div class="pane-list">
+            <div class="pane-bar">
+              <h3>Categories &amp; Bag Tattoos (<span id="adminCatCount">0</span>)</h3>
+              <button class="pill" id="btnNewCategory">+ New Category</button>
+            </div>
+            <div id="adminCategoryList" class="admin-list"></div>
+          </div>
+
+          <form class="pane-editor card-box" id="categoryForm">
+            <h3 id="catFormTitle">Add New Category</h3>
+            <input type="hidden" id="cfId">
+            <div class="grid-2">
+              <label class="field">
+                <span>Category Name *</span>
+                <input type="text" id="cfName" class="field-input" placeholder="e.g. 3D Artist, AI Builder" required>
+              </label>
+              <label class="field">
+                <span>Tattoo Symbol / Icon *</span>
+                <input type="text" id="cfIcon" class="field-input" placeholder="e.g. ✦, ◈, ♫, </>" required>
+              </label>
+            </div>
+            <label class="field">
+              <span>Description *</span>
+              <textarea id="cfDesc" class="field-input" rows="3" placeholder="Describe this craft or portfolio category..." required></textarea>
+            </label>
+            <label class="field">
+              <span>Tags (comma separated)</span>
+              <input type="text" id="cfTags" class="field-input" placeholder="Blender, Shaders, Interactive">
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="cfShowOnBag" checked>
+              <span>Show glowing tattoo on the 3D bag &amp; bottom dock</span>
+            </label>
+            <div class="grid-2">
+              <label class="field">
+                <span>Bag Angle (Azimuth: <b id="cfAzVal">0.00</b> rad)</span>
+                <input type="range" id="cfAz" min="-3.14" max="3.14" step="0.05" value="0">
+              </label>
+              <label class="field">
+                <span>Bag Height (<b id="cfHVal">0.55</b>)</span>
+                <input type="range" id="cfH" min="0.15" max="0.88" step="0.02" value="0.55">
+              </label>
+            </div>
+            <div class="row-gap">
+              <button type="submit" class="pill primary">Save Category</button>
+              <button type="button" class="pill" id="cfResetBtn">Clear Form</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: SITE & THEME -->
+      <section class="admin-tab-pane" id="tab-site">
+        <form id="siteForm" class="card-box stack">
+          <h3>Site Identity, Hero &amp; Theme</h3>
+          <div class="grid-3">
+            <label class="field">
+              <span>Logo Brand</span>
+              <input type="text" id="sfBrand" class="field-input">
+            </label>
+            <label class="field">
+              <span>Background Wordmark</span>
+              <input type="text" id="sfBgWord" class="field-input">
+            </label>
+            <label class="field">
+              <span>Browser Page Title</span>
+              <input type="text" id="sfPageTitle" class="field-input">
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Hero Eyebrow</span>
+              <input type="text" id="sfEyebrow" class="field-input">
+            </label>
+            <label class="field">
+              <span>GitHub Username (for repo sync)</span>
+              <input type="text" id="sfGhUser" class="field-input">
+            </label>
+          </div>
+          <label class="field">
+            <span>Hero Headline (HTML allowed, e.g. &lt;em&gt;Protapi.&lt;/em&gt;&lt;br&gt;)</span>
+            <input type="text" id="sfHeroTitle" class="field-input">
+          </label>
+          <label class="field">
+            <span>Hero Description</span>
+            <textarea id="sfHeroDesc" class="field-input" rows="3"></textarea>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="sfShowHeroTags" checked>
+            <span>Display category tags on the hero screen</span>
+          </label>
+
+          <hr class="sep">
+          <h4>Theme &amp; Colors</h4>
+          <div class="grid-3">
+            <label class="field">
+              <span>Default Theme Mode</span>
+              <select id="tfMode" class="field-input">
+                <option value="auto">Auto (System)</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Light Accent</span>
+              <input type="color" id="tfLightAcc" class="color-input">
+            </label>
+            <label class="field">
+              <span>Light Background</span>
+              <input type="color" id="tfLightBg" class="color-input">
+            </label>
+          </div>
+          <div class="grid-3">
+            <label class="field">
+              <span>Dark Accent</span>
+              <input type="color" id="tfDarkAcc" class="color-input">
+            </label>
+            <label class="field">
+              <span>Dark Background</span>
+              <input type="color" id="tfDarkBg" class="color-input">
+            </label>
+            <label class="field">
+              <span>Dark Ink</span>
+              <input type="color" id="tfDarkInk" class="color-input">
+            </label>
+          </div>
+          <div>
+            <button type="submit" class="pill primary">Apply Site &amp; Theme Settings</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 4: ABOUT & CONTACT -->
+      <section class="admin-tab-pane" id="tab-about">
+        <form id="aboutContactForm" class="card-box stack">
+          <h3>About Card</h3>
+          <div class="grid-2">
+            <label class="field">
+              <span>About Description</span>
+              <textarea id="afDesc" class="field-input" rows="3"></textarea>
+            </label>
+            <label class="field">
+              <span>About Tags (comma separated)</span>
+              <input type="text" id="afTags" class="field-input">
+            </label>
+          </div>
+
+          <hr class="sep">
+          <h3>Contact Card &amp; Direct Links</h3>
+          <label class="field">
+            <span>Contact Intro</span>
+            <textarea id="cfContactDesc" class="field-input" rows="2"></textarea>
+          </label>
+          <div class="grid-3">
+            <label class="field">
+              <span>Email</span>
+              <input type="email" id="cfEmail" class="field-input" placeholder="you@example.com">
+            </label>
+            <label class="field">
+              <span>WhatsApp Number (digits w/ country code)</span>
+              <input type="text" id="cfWhatsapp" class="field-input" placeholder="919XXXXXXXXX">
+            </label>
+            <label class="field">
+              <span>Instagram Handle or URL</span>
+              <input type="text" id="cfInstagram" class="field-input" placeholder="@protapi">
+            </label>
+          </div>
+          <div class="grid-3">
+            <label class="field">
+              <span>GitHub URL</span>
+              <input type="url" id="cfGithub" class="field-input">
+            </label>
+            <label class="field">
+              <span>Portfolio Website URL</span>
+              <input type="url" id="cfWebsite" class="field-input">
+            </label>
+            <label class="field">
+              <span>Location</span>
+              <input type="text" id="cfLocation" class="field-input">
+            </label>
+          </div>
+          <label class="field">
+            <span>Contact Tags (comma separated)</span>
+            <input type="text" id="cfContactTags" class="field-input">
+          </label>
+          <div>
+            <button type="submit" class="pill primary">Save About &amp; Contact</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 5: LIVE PUBLISH & SECURITY -->
+      <section class="admin-tab-pane" id="tab-publish">
+        <div class="grid-2-uneven">
+          <div class="card-box stack">
+            <h3>🚀 Publish Live to GitHub</h3>
+            <p class="muted-text">Commits your updated <code>data/portfolio.json</code> directly to your GitHub repository so GitHub Pages updates live for every visitor worldwide.</p>
+            <div class="grid-3">
+              <label class="field">
+                <span>GitHub Owner</span>
+                <input type="text" id="pubOwner" class="field-input" value="Protapi7">
+              </label>
+              <label class="field">
+                <span>Repository</span>
+                <input type="text" id="pubRepo" class="field-input" value="protapi-portfolio">
+              </label>
+              <label class="field">
+                <span>Branch</span>
+                <input type="text" id="pubBranch" class="field-input" value="main">
+              </label>
+            </div>
+            <label class="field">
+              <span>GitHub Personal Access Token (PAT with <code>repo</code> / Contents write access)</span>
+              <input type="password" id="pubToken" class="field-input" placeholder="ghp_... or github_pat_...">
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="pubRememberToken" checked>
+              <span>Remember token in this browser only (localStorage)</span>
+            </label>
+            <label class="field">
+              <span>Commit Message</span>
+              <input type="text" id="pubMessage" class="field-input" value="Update portfolio content via Admin Studio">
+            </label>
+            <div class="row-gap">
+              <button type="button" class="pill primary" id="btnPublishGithub">Publish Live to GitHub ↑</button>
+              <button type="button" class="pill" id="btnCheckPages">Check Live Status</button>
+            </div>
+            <div id="publishStatusBox" class="status-box" style="display:none"></div>
+          </div>
+
+          <div class="stack">
+            <div class="card-box stack">
+              <h3>Backup &amp; Restore</h3>
+              <p class="muted-text">Export your entire portfolio configuration as JSON, import a backup, or discard local drafts to reload the live published version.</p>
+              <div class="row-gap wrap">
+                <button type="button" class="pill" id="btnDownloadJson">Download portfolio.json</button>
+                <button type="button" class="pill" id="btnCopyJson">Copy JSON</button>
+                <label class="pill file-pill">
+                  Import JSON
+                  <input type="file" id="importJsonFile" accept=".json,application/json" hidden>
+                </label>
+                <button type="button" class="pill danger" id="btnResetDraft">Discard Draft / Reload Live</button>
+              </div>
+            </div>
+
+            <form class="card-box stack" id="securityForm">
+              <h3>Admin Credentials</h3>
+              <p class="muted-text">Updates the username and SHA-256 password hash stored in <code>portfolio.json</code>. Remember to Publish Live to apply globally.</p>
+              <div class="grid-2">
+                <label class="field">
+                  <span>New Username</span>
+                  <input type="text" id="secUser" class="field-input" required>
+                </label>
+                <label class="field">
+                  <span>New Password</span>
+                  <input type="password" id="secPass" class="field-input" placeholder="Leave blank to keep current">
+                </label>
+              </div>
+              <div>
+                <button type="submit" class="pill primary">Update Admin Login</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
-</body></html>
+</body>
+</html>

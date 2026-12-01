@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "site": {
+    "brand": "PROTAPI",
+    "bgWord": "PROTAPI",
+    "pageTitle": "Protapi — Portfolio",
+    "eyebrow": "Portfolio · 2026",
+    "heroTitle": "Hi, I’m <em>Protapi.</em><br>Five crafts,<br>one bag.",
+    "heroDesc": "I’m a creator who codes, designs, photographs, films and paints. Every tattoo on this bag opens a different side of me — turn it around and take a look.",
+    "githubUser": "Protapi7",
+    "githubRepo": "protapi-portfolio",
+    "githubBranch": "main",
+    "showHeroTags": true
+  },
+  "theme": {
+    "mode": "auto",
+    "light": {
+      "bg": "#efe5d3",
+      "bg2": "#d8c3a2",
+      "ink": "#241810",
+      "mut": "#6a5442",
+      "card": "#fbf5e8f2",
+      "acc": "#b4481f"
+    },
+    "dark": {
+      "bg": "#17110d",
+      "bg2": "#2b1f16",
+      "ink": "#f4e9d7",
+      "mut": "#b7a38c",
+      "card": "#221912f2",
+      "acc": "#ef8450"
+    }
+  },
+  "admin": {
+    "username": "admin",
+    "passHash": "339cdeac93f511d7e32d4b5be0528a946736f585e19421fa5ca7fb9bec442126"
+  },
+  "about": {
+    "badge": "—",
+    "title": "About",
+    "description": "I’m Protapi — a multi-disciplinary creator. I code, design, photograph, film and paint, and I believe all five feed each other. This is my bag of everything I carry with me.",
+    "tags": [
+      "Creator",
+      "Storyteller",
+      "Lifelong learner"
+    ],
+    "links": [
+      {
+        "label": "GitHub Profile",
+        "url": "https://github.com/Protapi7"
+      }
+    ]
+  },
+  "contact": {
+    "badge": "@",
+    "title": "Contact",
+    "description": "Want to work together or just say hello? Reach out directly via GitHub, email, WhatsApp, or Instagram.",
+    "email": "",
+    "whatsapp": "",
+    "instagram": "",
+    "github": "https://github.com/Protapi7",
+    "website": "https://protapi7.github.io/protapi-portfolio/",
+    "location": "Lakshadweep, India",
+    "tags": [
+      "Open for collaborations",
+      "Web & 3D",
+      "Creative Direction"
+    ]
+  },
+  "categories": [
+    {
+      "id": "programmer",
+      "name": "Programmer",
+      "icon": "</>",
+      "az": -0.55,
+      "h": 0.7,
+      "showOnBag": true,
+      "description": "I turn ideas into working software — clean code, fast interfaces, and tools that make life easier. Explore all my live GitHub web apps and program works below.",
+      "tags": [
+        "JavaScript",
+        "Python",
+        "Web apps",
+        "Three.js",
+        "Automation"
+      ]
+    },
+    {
+      "id": "designer",
+      "name": "Designer",
+      "icon": "✒",
+      "az": 0.5,
+      "h": 0.5,
+      "showOnBag": true,
+      "description": "Brands, posters and interfaces made with a careful eye for balance, colour and feeling. Good design should be felt before it is noticed.",
+      "tags": [
+        "UI / UX",
+        "Branding",
+        "Posters",
+        "Typography"
+      ]
+    },
+    {
+      "id": "photographer",
+      "name": "Photographer",
+      "icon": "◉",
+      "az": 1.5708,
+      "h": 0.55,
+      "showOnBag": true,
+      "description": "Island light, sea, people and quiet moments — captured one frame at a time and edited to feel the way the moment felt.",
+      "tags": [
+        "Landscape",
+        "Portrait",
+        "Street",
+        "Editing"
+      ]
+    },
+    {
+      "id": "videographer",
+      "name": "Videographer",
+      "icon": "▶",
+      "az": -1.5708,
+      "h": 0.55,
+      "showOnBag": true,
+      "description": "Short films, reels and stories — shot, cut and colour-graded from start to finish.",
+      "tags": [
+        "Filming",
+        "Editing",
+        "Colour grade",
+        "Reels"
+      ]
+    },
+    {
+      "id": "painter",
+      "name": "Painter",
+      "icon": "✎",
+      "az": 3.1416,
+      "h": 0.5,
+      "showOnBag": true,
+      "description": "Brush, colour and canvas — the slow, hands-on side of my creativity where nothing is rushed.",
+      "tags": [
+        "Acrylic",
+        "Watercolour",
+        "Sketching",
+        "Canvas"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-cipherhub",
+      "title": "CipherHub",
+      "categoryId": "programmer",
+      "summary": "Interactive cryptographic playground & custom language generator with Caesar, Atbash, Morse, Binary, frequency analysis, and key export/import.",
+      "liveUrl": "https://protapi7.github.io/cipherhub/",
+      "repoUrl": "https://github.com/Protapi7/cipherhub",
+      "image": "",
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Cryptography"
+      ],
+      "year": "2026",
+      "status": "Live",
+      "featured": true,
+      "order": 1
+    },
+    {
+      "id": "proj-prochat",
+      "title": "ProChat",
+      "categoryId": "programmer",
+      "summary": "Real-time end-to-end encrypted messenger (RSA-OAEP + AES-GCM) with Gemini AI assistant, mobile & email auth, PWA, and Chrome extension.",
+      "liveUrl": "https://protapi7.github.io/prochat/",
+      "repoUrl": "https://github.com/Protapi7/prochat",
+      "image": "",
+      "tags": [
+        "JavaScript",
+        "E2EE",
+        "Gemini AI",
+        "PWA"
+      ],
+      "year": "2026",
+      "status": "Live",
+      "featured": true,
+      "order": 2
+    },
+    {
+      "id": "proj-studyassist",
+      "title": "StudyAssist",
+      "categoryId": "programmer",
+      "summary": "AI-powered study companion that turns any syllabus into chapterwise notes, 2/5/10-mark Q&A, and interactive topic mindmaps in the browser.",
+      "liveUrl": "https://protapi7.github.io/studyassist/",
+      "repoUrl": "https://github.com/Protapi7/studyassist",
+      "image": "",
+      "tags": [
+        "JavaScript",
+        "Gemini API",
+        "Mindmaps",
+        "EdTech"
+      ],
+      "year": "2026",
+      "status": "Live",
+      "featured": true,
+      "order": 3
+    },
+    {
+      "id": "proj-timesoflakshadweep",
+      "title": "Times of Lakshadweep",
+      "categoryId": "programmer",
+      "summary": "Official news portal for Lakshadweep islands featuring a live breaking news ticker, search, dark mode, and a built-in GitHub editorial admin CMS.",
+      "liveUrl": "https://protapi7.github.io/timesoflakshadweep/",
+      "repoUrl": "https://github.com/Protapi7/timesoflakshadweep",
+      "image": "",
+      "tags": [
+        "HTML",
+        "Editorial CMS",
+        "GitHub API",
+        "News Portal"
+      ],
+      "year": "2026",
+      "status": "Live",
+      "featured": true,
+      "order": 4
+    },
+    {
+      "id": "proj-lakexplorer",
+      "title": "Lakexplorer: Kadmat & Amini",
+      "categoryId": "programmer",
+      "summary": "Interactive 3D Lakshadweep travel itinerary website with a custom Three.js lagoon scene, day-by-day route explorer, and admin editor.",
+      "liveUrl": "https://protapi7.github.io/lakexplorerkadmatpackage/",
+      "repoUrl": "https://github.com/Protapi7/lakexplorerkadmatpackage",
+      "image": "",
+      "tags": [
+        "Three.js",
+        "3D Web",
+        "JavaScript",
+        "Travel"
+      ],
+      "year": "2026",
+      "status": "Live",
+      "featured": true,
+      "order": 5
+    },
+    {
+      "id": "proj-rectangle-language",
+      "title": "Rectangle Language",
+      "categoryId": "programmer",
+      "summary": "Visual cipher generator that encodes words into joined geometric rectangles, supports interactive tile decoding, and exports SVG or PNG.",
+      "liveUrl": "https://protapi7.github.io/rectangle-language/",
+      "repoUrl": "https://github.com/Protapi7/rectangle-language",
+      "image": "",
+      "tags": [
+        "HTML",
+        "SVG / PNG",
+        "Visual Cipher",
+        "Design"
+      ],
+      "year": "2026",
+      "status": "Live",
+      "featured": false,
+      "order": 6
+    },
+    {
+      "id": "proj-portfolio",
+      "title": "Protapi 3D Bag Portfolio",
+      "categoryId": "designer",
+      "summary": "Interactive 3D leather bag portfolio with tattooed crafts, live project showcase, and full-access Admin CMS with direct GitHub Pages publishing.",
+      "liveUrl": "https://protapi7.github.io/protapi-portfolio/",
+      "repoUrl": "https://github.com/Protapi7/protapi-portfolio",
+      "image": "",
+      "tags": [
+        "Three.js",
+        "3D UI",
+        "Admin CMS",
+        "GitHub Pages"
+      ],
+      "year": "2026",
+      "status": "Live",
+      "featured": true,
+      "order": 7
+    }
+  ]
+}
