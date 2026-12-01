@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "site": {
     "brand": "PROTAPI",
     "bgWord": "PROO",
@@ -33,7 +33,8 @@
   },
   "admin": {
     "username": "admin",
-    "passHash": "339cdeac93f511d7e32d4b5be0528a946736f585e19421fa5ca7fb9bec442126"
+    "passHash": "339cdeac93f511d7e32d4b5be0528a946736f585e19421fa5ca7fb9bec442126",
+    "encryptedVault": ""
   },
   "about": {
     "badge": "—",
@@ -72,6 +73,12 @@
       "id": "programmer",
       "name": "Programmer",
       "icon": "</>",
+      "experienceType": "projects",
+      "subcategories": [
+        "Web Apps",
+        "3D & Creative",
+        "AI & Tools"
+      ],
       "az": -0.55,
       "h": 0.7,
       "showOnBag": true,
@@ -88,6 +95,12 @@
       "id": "designer",
       "name": "Designer",
       "icon": "✒",
+      "experienceType": "mixed",
+      "subcategories": [
+        "UI / UX",
+        "Branding",
+        "Posters"
+      ],
       "az": 0.5,
       "h": 0.5,
       "showOnBag": true,
@@ -103,6 +116,13 @@
       "id": "photographer",
       "name": "Photographer",
       "icon": "◉",
+      "experienceType": "gallery",
+      "subcategories": [
+        "Island & Sea",
+        "Landscape",
+        "Portrait",
+        "Street"
+      ],
       "az": 1.5708,
       "h": 0.55,
       "showOnBag": true,
@@ -118,6 +138,12 @@
       "id": "videographer",
       "name": "Videographer",
       "icon": "▶",
+      "experienceType": "videos",
+      "subcategories": [
+        "Short Films",
+        "Reels",
+        "Drone & Travel"
+      ],
       "az": -1.5708,
       "h": 0.55,
       "showOnBag": true,
@@ -133,6 +159,12 @@
       "id": "painter",
       "name": "Painter",
       "icon": "✎",
+      "experienceType": "gallery",
+      "subcategories": [
+        "Acrylic",
+        "Watercolour",
+        "Sketching"
+      ],
       "az": 3.1416,
       "h": 0.5,
       "showOnBag": true,
@@ -148,11 +180,21 @@
       "id": "writings",
       "name": "Writings",
       "icon": "ʚ♡ɞ",
-      "description": "Poems,  Stories",
-      "tags": [],
+      "experienceType": "writings",
+      "subcategories": [
+        "Poems",
+        "Short Stories",
+        "Essays & Blogs"
+      ],
+      "description": "Poems, stories, and personal reflections — read full pieces or explore my writing blog.",
+      "tags": [
+        "Poems",
+        "Stories",
+        "Blogging"
+      ],
       "showOnBag": true,
-      "az": 1.81,
-      "h": 0.67
+      "az": -2.35,
+      "h": 0.68
     }
   ],
   "projects": [
@@ -160,6 +202,7 @@
       "id": "proj-cipherhub",
       "title": "CipherHub",
       "categoryId": "programmer",
+      "subcategory": "Web Apps",
       "summary": "Interactive cryptographic playground & custom language generator with Caesar, Atbash, Morse, Binary, frequency analysis, and key export/import.",
       "liveUrl": "https://protapi7.github.io/cipherhub/",
       "repoUrl": "https://github.com/Protapi7/cipherhub",
@@ -179,6 +222,7 @@
       "id": "proj-prochat",
       "title": "ProChat",
       "categoryId": "programmer",
+      "subcategory": "AI & Tools",
       "summary": "Real-time end-to-end encrypted messenger (RSA-OAEP + AES-GCM) with Gemini AI assistant, mobile & email auth, PWA, and Chrome extension.",
       "liveUrl": "https://protapi7.github.io/prochat/",
       "repoUrl": "https://github.com/Protapi7/prochat",
@@ -198,6 +242,7 @@
       "id": "proj-studyassist",
       "title": "StudyAssist",
       "categoryId": "programmer",
+      "subcategory": "AI & Tools",
       "summary": "AI-powered study companion that turns any syllabus into chapterwise notes, 2/5/10-mark Q&A, and interactive topic mindmaps in the browser.",
       "liveUrl": "https://protapi7.github.io/studyassist/",
       "repoUrl": "https://github.com/Protapi7/studyassist",
@@ -217,6 +262,7 @@
       "id": "proj-timesoflakshadweep",
       "title": "Times of Lakshadweep",
       "categoryId": "programmer",
+      "subcategory": "Web Apps",
       "summary": "Official news portal for Lakshadweep islands featuring a live breaking news ticker, search, dark mode, and a built-in GitHub editorial admin CMS.",
       "liveUrl": "https://protapi7.github.io/timesoflakshadweep/",
       "repoUrl": "https://github.com/Protapi7/timesoflakshadweep",
@@ -236,6 +282,7 @@
       "id": "proj-lakexplorer",
       "title": "Lakexplorer: Kadmat & Amini",
       "categoryId": "programmer",
+      "subcategory": "3D & Creative",
       "summary": "Interactive 3D Lakshadweep travel itinerary website with a custom Three.js lagoon scene, day-by-day route explorer, and admin editor.",
       "liveUrl": "https://protapi7.github.io/lakexplorerkadmatpackage/",
       "repoUrl": "https://github.com/Protapi7/lakexplorerkadmatpackage",
@@ -255,6 +302,7 @@
       "id": "proj-rectangle-language",
       "title": "Rectangle Language",
       "categoryId": "programmer",
+      "subcategory": "3D & Creative",
       "summary": "Visual cipher generator that encodes words into joined geometric rectangles, supports interactive tile decoding, and exports SVG or PNG.",
       "liveUrl": "https://protapi7.github.io/rectangle-language/",
       "repoUrl": "https://github.com/Protapi7/rectangle-language",
@@ -274,6 +322,7 @@
       "id": "proj-portfolio",
       "title": "Protapi 3D Bag Portfolio",
       "categoryId": "designer",
+      "subcategory": "UI / UX",
       "summary": "Interactive 3D leather bag portfolio with tattooed crafts, live project showcase, and full-access Admin CMS with direct GitHub Pages publishing.",
       "liveUrl": "https://protapi7.github.io/protapi-portfolio/",
       "repoUrl": "https://github.com/Protapi7/protapi-portfolio",
@@ -293,6 +342,7 @@
       "id": "proj-lakexplorer-mx4ajjiy",
       "title": "LakExplorer",
       "categoryId": "programmer",
+      "subcategory": "Web Apps",
       "liveUrl": "https://lakexplorer007.github.io/lakexplorer/",
       "repoUrl": "https://github.com/lakexplorer007/lakexplorer",
       "status": "Live",
@@ -311,13 +361,18 @@
       "id": "proj-identity-mx4c2hsg",
       "title": "Identity",
       "categoryId": "writings",
+      "subcategory": "Short Stories",
       "liveUrl": "https://mjwritingsamini.blogspot.com/",
       "repoUrl": "",
       "status": "Live",
       "year": "2026",
       "order": 1,
-      "summary": "Story blog",
-      "tags": [],
+      "summary": "Story blog exploring identity, island life, and personal reflections.",
+      "content": "",
+      "tags": [
+        "Blog",
+        "Stories"
+      ],
       "image": "",
       "featured": false
     }
