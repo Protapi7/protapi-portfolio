@@ -143,6 +143,16 @@
         "Sketching",
         "Canvas"
       ]
+    },
+    {
+      "id": "writings",
+      "name": "Writings",
+      "icon": "ʚ♡ɞ",
+      "description": "Poems,  Stories",
+      "tags": [],
+      "showOnBag": true,
+      "az": 1.51,
+      "h": 0.55
     }
   ],
   "projects": [
