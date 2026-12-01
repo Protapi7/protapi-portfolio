@@ -4,7 +4,7 @@
     "brand": "PROTAPI",
     "bgWord": "PROTAPI",
     "pageTitle": "Protapi — Portfolio",
-    "eyebrow": "Portfolio · 2026",
+    "eyebrow": "Portfolio · 2001",
     "heroTitle": "Hi, I’m <em>Protapi.</em><br>Five crafts,<br>one bag.",
     "heroDesc": "I’m a creator who codes, designs, photographs, films and paints. Every tattoo on this bag opens a different side of me — turn it around and take a look.",
     "githubUser": "Protapi7",
@@ -278,6 +278,24 @@
       "status": "Live",
       "featured": true,
       "order": 7
+    },
+    {
+      "id": "proj-lakexplorer-mx4ajjiy",
+      "title": "LakExplorer",
+      "categoryId": "programmer",
+      "liveUrl": "https://lakexplorer007.github.io/lakexplorer/",
+      "repoUrl": "https://github.com/lakexplorer007/lakexplorer",
+      "status": "Live",
+      "year": "2026",
+      "order": 1,
+      "summary": "Book ready-made packages across all 8 islands (Agatti, Kadmat, Kalpeni, Minicoy, Amini, Kiltan, Chetlat, Kavaratti) or book scuba, beach stays, drone shoots and rentals. Instant confirmation via WhatsApp & secure QR.",
+      "tags": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "image": "",
+      "featured": true
     }
   ]
 }
