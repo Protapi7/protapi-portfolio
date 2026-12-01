@@ -151,7 +151,7 @@
       "description": "Poems,  Stories",
       "tags": [],
       "showOnBag": true,
-      "az": -1.99,
+      "az": 1.51,
       "h": 0.55
     }
   ],
@@ -306,6 +306,20 @@
       ],
       "image": "",
       "featured": true
+    },
+    {
+      "id": "proj-identity-mx4c2hsg",
+      "title": "Identity",
+      "categoryId": "writings",
+      "liveUrl": "https://mjwritingsamini.blogspot.com/",
+      "repoUrl": "",
+      "status": "Live",
+      "year": "2026",
+      "order": 1,
+      "summary": "Story blog",
+      "tags": [],
+      "image": "",
+      "featured": false
     }
   ]
 }
