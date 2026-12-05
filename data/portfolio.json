@@ -70,13 +70,17 @@
   },
   "categories": [
     {
+      "id": "programmer",
+      "name": "Programmer",
+      "icon": "</>",
       "experienceType": "projects",
       "subcategories": [
         "Web Apps",
         "3D & Creative",
-        "AI & Tools"
+        "AI & Tools",
+        "Automation"
       ],
-      "showOnBag": true,
+      "description": "I turn ideas into working software — clean code, fast interfaces, and tools that make life easier. Explore all my live GitHub web apps and program works below.",
       "tags": [
         "JavaScript",
         "Python",
@@ -84,12 +88,9 @@
         "Three.js",
         "Automation"
       ],
-      "id": "programmer",
-      "name": "Programmer",
-      "icon": "</>",
-      "az": -0.55,
-      "h": 0.7,
-      "description": "I turn ideas into working software — clean code, fast interfaces, and tools that make life easier. Explore all my live GitHub web apps and program works below."
+      "showOnBag": true,
+      "az": -0.54,
+      "h": 0.71
     },
     {
       "experienceType": "mixed",
